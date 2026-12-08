@@ -6,7 +6,7 @@ BTC Tripwire is an interactive browser simulator based on the Bitcoin cryptograp
 
 ## Try it
 
-Open [`index.html`](index.html) in a browser after downloading the repository. The simulator runs locally in a single HTML file. It requires no wallet, dependencies, or build step.
+Open [`index.html`](index.html) in a browser after downloading the repository. Keep the downloaded folder intact so the page can load its styles and scripts. The simulator requires no wallet, dependencies, or build step.
 
 1. **Configure.** Keep **P-521 only** and **SHRINCS only** selected, then fund the vault with 1 demo BTC.
 2. **Trigger.** Choose **Simulate tripwire** or **Simulate soft fork**. Both controls model the retirement of the ECC leaf version in the proposed output type.
@@ -23,6 +23,18 @@ Open [`index.html`](index.html) in a browser after downloading the repository. T
 The proposed output commits to a Merkle tree of scripts. The demo fixes your selected paths at funding to illustrate that commitment. The hybrid can still be used because the proposed retirement applies to the ECC leaf version, while the hybrid lives in the post-quantum leaf version.
 
 The proposed tripwire uses a P-521 point whose private key is unknown. It sets the expectation that the ECC leaf would be disabled if the curve breaks. The authors expect the ecosystem to coordinate an upgrade if the threat becomes severe. The simulator models the resulting spending rules using demo BTC. Its scope is the proposed new output type and spending eligibility. Real signing, Merkle proof verification, and Bitcoin consensus enforcement are outside that scope.
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| [`index.html`](index.html) | Vault interface, controls, and proposal notes |
+| [`assets/base.css`](assets/base.css) | Page layout, typography, and form controls |
+| [`assets/vault.css`](assets/vault.css) | Vault, tripwire, and spend result visuals |
+| [`src/app.js`](src/app.js) | Funding, retirement, spending, and reset interactions |
+| [`src/spending-rules.js`](src/spending-rules.js) | Spending path definitions and eligibility rules |
+
+Further reading is in the [simulation guide](docs/simulation.md). Run the local checks with Node.js using `node --test`.
 
 ## Why 548 bytes?
 

@@ -4,61 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTC Tripwire</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1015;--panel:#131b24;--line:#303d4b;--muted:#aebbc8;--ink:#f2f5f8;--accent:#ffc36b;--danger:#ffa297;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 78% 0%,#1a2735,transparent 49rem),var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
-main{max-width:1150px;margin:auto;padding:0 clamp(16px,4vw,48px) 40px}
-header{min-height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 1rem var(--mono)}
-.brand span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #6e512e;border-radius:9px;background:#332718;color:var(--accent)}
-.source{color:var(--muted);font-size:.875rem;text-underline-offset:4px}
-.intro{padding:clamp(30px,6vw,60px) 0 26px}
-.eyebrow{color:var(--accent);font:700 .76rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(2.65rem,7vw,5.4rem);line-height:.97;letter-spacing:-.075em;margin:10px 0 14px}
-.intro p{max-width:620px;margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:stretch}
-.panel{min-width:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#18222d,var(--panel) 55%);padding:clamp(15px,2.5vw,25px)}
-h2{font-size:1.28rem;letter-spacing:-.025em;margin:0 0 5px}
-.note{font-size:.92rem;color:var(--muted);margin:0 0 18px}
-fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
-legend{color:var(--muted);font:600 .77rem var(--mono);margin-bottom:8px}
-.path{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#101821;cursor:pointer}
-.path:has(input:checked){border-color:#8a683c;background:#282218}
-.path:has(input:disabled){cursor:default}
-.path span{display:grid;gap:2px}
-.path em{color:var(--muted);font-style:normal;font-size:.875rem}
-input{flex:none;accent-color:var(--accent);width:19px;height:19px;margin:0}
-.actions,.testpaths{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button{min-height:44px;font:700 .875rem system-ui;border:1px solid #405061;border-radius:9px;background:#222f3d;color:var(--ink);padding:9px 13px;cursor:pointer}
-button:hover:enabled{filter:brightness(1.17)}
-button:disabled{opacity:.48;cursor:default}
-button[hidden]{display:none}
-button.primary{background:var(--accent);color:#21170c;border-color:var(--accent);flex:1}
-button.trip{background:#422823;color:#ffb3a7;border-color:#8f534b}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.panel-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
-.tag{color:#b5e5d6;font:700 .72rem/1.4 var(--mono)}
-.tripped .tag{color:var(--danger)}
-.stage{position:relative;isolation:isolate;display:grid;place-items:center;min-height:203px;margin:10px 0 13px;border:1px solid #344353;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse,#293745 2%,transparent 72%),repeating-linear-gradient(90deg,#131e29 0 1px,transparent 1px 25px),repeating-linear-gradient(0deg,#131e29 0 1px,#0c141c 1px 25px)}
-.stage:before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:#aa8556;box-shadow:0 0 12px #ba814f;opacity:.6}
-.tripped .stage:before{background:var(--danger);box-shadow:0 0 11px 2px #ef5548;opacity:1}
-.vault{display:grid;place-content:center;text-align:center;width:142px;aspect-ratio:1;border:7px double #8998a7;border-radius:50%;background:radial-gradient(circle at 38% 24%,#354658,#171f29 72%);box-shadow:0 0 0 7px #263342,0 0 0 8px #637282,0 13px 30px #000a;z-index:1;transition:transform .24s,border-color .24s}
-.vault b{color:var(--accent);font:800 2.75rem/1 var(--mono)}
-.vault span{font:700 .72rem var(--mono);letter-spacing:.12em;margin-top:7px;color:var(--muted)}
-.trapped .vault{border-color:var(--danger)}
-.spent .vault{border-color:#b5e5d6;transform:scale(.9)}
-.result{min-height:76px;border-left:2px solid var(--accent);border-radius:3px 8px 8px 3px;background:#0e161e;padding:9px 12px}
-.trapped .result{border-color:var(--danger)}
-.result p{margin:2px 0 0;color:var(--muted);font-size:.875rem}
-.testpaths button{background:#172f2d;border-color:#416d65}
-footer{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#101820;color:var(--muted);font-size:.875rem}
-footer summary{color:var(--ink);font-weight:700;cursor:pointer;padding:13px 16px}
-footer p{margin:0;padding:0 16px 15px}
-footer a{color:var(--accent);text-underline-offset:4px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.stage{min-height:172px}.intro{padding-bottom:20px}}
-@media(prefers-reduced-motion:reduce){.vault{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/vault.css">
+<script src="src/spending-rules.js" defer></script>
+<script src="src/app.js" defer></script>
 </head>
 <body>
 <main>
@@ -84,92 +33,5 @@ footer a{color:var(--accent);text-underline-offset:4px}
 </div>
 <footer><details><summary>How the proposal works</summary><p>The proposed output commits to a Merkle tree of scripts with two leaf versions. The ECC leaf accepts P‑521 alone. The post-quantum (PQC) leaf accepts SHRINCS alone or both signatures together, depending on its script. The proposed tripwire uses a P‑521 point with no known private key (a NUMS point). Its purpose is to establish an expectation that the ECC leaf will be disabled if P‑521 breaks. The authors expect the Bitcoin community to coordinate a soft fork if the threat becomes severe. The buttons simulate the result of each scenario. The PQC leaf remains eligible, and spending through a hybrid script still requires both signatures. The optimized SHRINCS signing path can produce signatures as small as 548 bytes when the signer can reliably manage state. <a href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" target="_blank" rel="noopener noreferrer">Read the proposal</a><br>This demo models spending eligibility with simulated BTC and signatures. It covers the proposed new output type. Existing Bitcoin outputs are outside its scope.</p></details></footer>
 </main>
-<script>
-const config = document.querySelector('#config');
-const choices = [...config.querySelectorAll('input')];
-const element = id => document.getElementById(id);
-const paths = {ecc: 'P‑521', pqc: 'SHRINCS', hybrid: 'Hybrid'};
-let phase = 'empty';
-let tripped = false;
-let retirement = '';
-let committed = [];
-let message = '';
-
-function spend(path) {
-  if (phase !== 'funded' || !committed.includes(path)) return;
-  if (tripped && path === 'ecc') {
-    message = 'P‑521-only spend rejected. The ECC leaf was disabled in this scenario.';
-  } else {
-    phase = 'spent';
-    message = '1 demo BTC spent using ' + paths[path] + '. Reset to try another vault.';
-  }
-  render();
-}
-
-const spendButtons = Object.entries(paths).map(([path, name]) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = 'Spend with ' + name;
-  button.addEventListener('click', () => spend(path));
-  element('testpaths').append(button);
-  return [path, button];
-});
-
-function render() {
-  const funded = phase === 'funded';
-  const trapped = funded && tripped && committed.every(path => path === 'ecc');
-  config.disabled = phase !== 'empty';
-  element('fund').disabled = config.disabled || !choices.some(choice => choice.checked);
-  element('trip').disabled = !funded || tripped;
-  element('fork').disabled = element('trip').disabled;
-  for (const [path, button] of spendButtons) {
-    button.hidden = !committed.includes(path);
-    button.disabled = !funded;
-  }
-  element('simulation').classList.toggle('tripped', tripped);
-  element('simulation').classList.toggle('trapped', trapped);
-  element('simulation').classList.toggle('spent', phase === 'spent');
-  element('balance').textContent = funded ? '1' : '0';
-  element('network').textContent = tripped ? 'ECC leaf disabled · ' + retirement : 'ECC leaf enabled';
-  if (phase === 'empty') {
-    element('headline').textContent = 'Awaiting funding';
-    element('detail').textContent = 'Fund the demo vault to compare spending before and after the ECC leaf is disabled.';
-  } else if (phase === 'spent') {
-    element('headline').textContent = 'Spend confirmed';
-    element('detail').textContent = message;
-  } else {
-    element('headline').textContent = trapped ? 'Vault locked' : 'Vault spendable';
-    element('detail').textContent = message || (trapped
-      ? 'This vault committed to P‑521 only. It has no surviving spending path.'
-      : tripped ? 'A post-quantum leaf is still available. Try spending through it.'
-      : 'Trip the wire to see which spending paths survive, or try a spend now.');
-  }
-}
-
-config.addEventListener('change', render);
-element('fund').addEventListener('click', () => {
-  committed = choices.filter(choice => choice.checked).map(choice => choice.value);
-  if (!committed.length) return;
-  phase = 'funded';
-  render();
-});
-function disableEcc(reason) {
-  tripped = true;
-  retirement = reason;
-  message = '';
-  render();
-}
-element('trip').addEventListener('click', () => disableEcc('Tripwire'));
-element('fork').addEventListener('click', () => disableEcc('Soft fork'));
-element('reset').addEventListener('click', () => {
-  phase = 'empty';
-  tripped = false;
-  committed = [];
-  message = '';
-  for (const choice of choices) choice.checked = choice.defaultChecked;
-  render();
-});
-render();
-</script>
 </body>
 </html>
